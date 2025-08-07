@@ -1,0 +1,28 @@
+---
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: mydeploypvc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+     name: mypvcselector
+  template:
+    metadata:
+      name: mydeploypvcpod
+      labels:
+        name: mypvcselector
+    spec:
+      containers:
+      - name: coo
+        image: ubuntu
+        command: ["/bin/bash", "-c", "while true; do echo Hello persistent volume; sleep 5; done" ]
+        volumeMounts:
+          name: myvolpvc
+          mountPath: /tmp/mypvc
+      volumes:
+      - name: myvolpvc
+        persistentVolumeClaim:
+          claimName: mypvc 
+

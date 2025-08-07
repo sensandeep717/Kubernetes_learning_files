@@ -1,0 +1,26 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeploymentquota
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      name: quota
+  template:
+    metadata:
+      name: mydeploymentquotapod
+      labels:
+        name: quota
+    spec:
+      containers:
+      - name: c01
+        image: ubuntu
+        command: ["/bin/bash", "-c", "while true; do echo using deployment for checking resourceQuota; sleep 5; done"]
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "200m"
+        #Explicitely we can define limits but by default limits is specific to the namespace which is being used by this object
+

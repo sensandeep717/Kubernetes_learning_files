@@ -1,0 +1,25 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configmapusingvolume
+spec:
+  containers:
+  - name: c00
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo accessing configmaps using volumes; sleep 5; done"]
+    volumeMounts:
+    - name: myvol1
+      mountPath: "/tmp/myvol1"
+  volumes:
+  - name: myvol1
+    configMap:
+     name: mymap
+     items:
+     - key: test.conf
+       path: test.conf
+          
+
+
+
+

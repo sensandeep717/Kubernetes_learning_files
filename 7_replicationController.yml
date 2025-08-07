@@ -1,0 +1,22 @@
+---
+apiVersion: v1
+
+kind: ReplicationController
+
+metadata:
+  name: replication-object
+
+spec:
+  replicas: 2
+  selector:
+    name: replica-label    #This must match with the label of the pod
+  template:
+    metadata:
+      name: my-replica-pod
+      labels:
+        name: replica-label   #This label should match
+    spec:
+      containers:
+      - name: my-replica-cont
+        image: ubuntu
+        command: ["/bin/bash", "-c", "while true; do echo Hello ReplicaController; sleep 5; done"]

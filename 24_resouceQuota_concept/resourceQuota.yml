@@ -1,0 +1,12 @@
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: myresourcequota
+spec:
+  hard:
+    requests.memory: "65Gi"
+    requests.cpu: "250m"
+    limits.memory: "128Gi"
+    limits.cpu: "400m"
+

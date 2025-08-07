@@ -1,0 +1,13 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: onlylimitisused
+spec:
+  containers:
+  - name: c002
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo when only limit is passed no requests; sleep 5; done"]
+    resources:
+      limits:
+        cpu: "1"

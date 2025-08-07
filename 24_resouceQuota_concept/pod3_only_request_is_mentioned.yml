@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: onlyrequestisusedinthepod
+spec:
+  containers:
+  - name: c004
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo when only req is used and no limit is used; sleep 5; done"]
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "1"

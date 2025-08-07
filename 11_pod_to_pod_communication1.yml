@@ -1,0 +1,12 @@
+---
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: my1stpod
+spec:
+  containers:
+  - name: podtopodconnectivity
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo pod to pod connectivity testing--; sleep 5; done"]
+    ports:
+      - containerPort: 80

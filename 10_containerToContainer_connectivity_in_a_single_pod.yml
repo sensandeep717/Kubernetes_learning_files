@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mypod
+spec:
+  containers:
+    - name: mycont1
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo connectivity from one cont to another inside a single pod; sleep 5; done"]
+   
+    - name: mycont2
+      image: httpd
+      ports:
+        - containerPort: 80

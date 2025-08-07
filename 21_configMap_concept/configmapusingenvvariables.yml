@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: configmapenv
+spec:
+  containers:
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo configmap using env variales; sleep 5; done"]
+    env:
+      - name: MYENV
+        valueFrom:
+          configMapKeyRef:
+            name: mymap         #mapname The map we have created
+            key: test.conf

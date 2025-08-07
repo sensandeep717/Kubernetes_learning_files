@@ -1,0 +1,19 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volumeusinghostpath
+spec:
+  containers:
+  - name: c00
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo Hello volume of type hostpath; sleep 5; done"]
+    volumeMounts:
+    - name: myvolume2
+      mountPath: "/tmp/hostpath"
+  volumes:
+  - name: myvolume2
+    hostPath:
+      path: "/etc/kubernetes/hostpath"
+        #type: DirectoryOrCreate
+

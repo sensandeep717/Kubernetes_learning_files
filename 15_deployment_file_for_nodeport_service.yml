@@ -1,0 +1,21 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deployment2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: deployment2
+  template:
+    metadata:
+      name: deployment2-pod
+      labels:
+        name: deployment2
+    spec:
+      containers:
+        - name: deployment-pod-cont
+          image: httpd
+          ports:
+          - containerPort: 80

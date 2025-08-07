@@ -1,0 +1,23 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volumeusingemptydir
+spec:
+  containers:
+  - name: c00
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo Hello volumes from cont1 using emptyDir; sleep 5; done"]
+    volumeMounts:
+    - name: myvolemptydir
+      mountPath: "/tmp/myvol1"
+
+  - name: c01
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo Hello volumes from cont2 using emptyDir; sleep 5; done"]
+    volumeMounts:
+    - name: myvolemptydir
+      mountPath: "/tmp/myvol2"
+  volumes:
+  - name: myvolemptydir
+    emptyDir: {}

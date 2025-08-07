@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: lebels-and-selectors-pod
+  labels:
+    project: mmis
+    env: production
+
+spec:
+  containers:
+  - name: labels-and-selectors-cont
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo labels and selectors example; sleep 5; done"]
+  restartPolicy: Never 

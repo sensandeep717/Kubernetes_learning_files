@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployment
+spec:
+  replicas: 2
+  selector: 
+   matchLabels:
+     task: Deployment
+  template:
+    metadata:
+      name: mydeployment-pod
+      labels:
+        task: Deployment
+    spec:
+     containers:
+       - name: mydeployment-pod-congtainer
+         image: quay.io/centos/centos:stream8
+         command: ["/bin/bash", "-c", "while true; do echo second version; sleep 5; done" ]
+
+

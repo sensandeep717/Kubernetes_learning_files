@@ -1,0 +1,21 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hellodeploy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: mydeployment
+  template:
+    metadata:
+      name: mydeploymentpod
+      labels:
+        name: mydeployment
+    spec:
+     containers:
+     - name: mydeploymentpod-cont
+       image: nginx
+       ports:
+       - containerPort: 80

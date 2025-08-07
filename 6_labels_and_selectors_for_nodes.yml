@@ -1,0 +1,17 @@
+---
+apiVersion: v1
+
+kind: Pod
+
+metadata:
+  name: label-for-node
+  labels:
+    nodeorpod: node
+
+spec:
+  containers:
+    - name: node-labeling-container
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo Hello node label; sleep 5; done"]
+  nodeSelector:
+    hardware: h1 
